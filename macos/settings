@@ -21,7 +21,7 @@ defaults write NSGlobalDomain "NSTableViewDefaultSizeMode" -int "1"
 defaults write com.apple.WindowManager GloballyEnabled -bool true
 
 # Stage Manager Grouping (one at a time)
-defaults write com.apple.WindowManager AppWindowGroupingBehavior -bool true
+defaults write com.apple.WindowManager AppWindowGroupingBehavior -bool false
 
 # disable Mission Control rearrange spaces
 defaults write com.apple.dock mru-spaces -bool false
