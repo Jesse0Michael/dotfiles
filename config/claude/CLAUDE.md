@@ -5,6 +5,26 @@ via Edit/Write or shell (`sed -i`, `mv`, `git checkout/reset`). Read access to
 another repo is not write permission, and needing the change to finish the task is
 not permission. I may have uncommitted work there you can't see.
 
+## Fit new code into what exists
+
+Before creating any file, package, module or directory, find where the closest existing
+feature of the same kind lives and put the new one there, in the same shape. Read the
+surrounding directory and copy how its siblings are laid out.
+
+- A new package or module must earn its place: two or more real importers today, or a
+  dependency boundary the code can't work without. "It's a separate concern", "someone
+  may need it later" and "a plan said so" don't count.
+- Don't make anything public or exported, or put it in a shared location, until a
+  caller outside its current scope exists in the same change.
+- A new file must match how the siblings split their files. Never create a file to hold
+  one or two small functions; add them to the file that uses them.
+- Prefer extending or refactoring existing code over adding a parallel structure next
+  to it. If the existing code almost fits, change it so it does.
+- A plan's or design doc's file layout is a suggestion. If it disagrees with how the
+  code around it is organized, the code wins. Say so instead of following the plan.
+- Before writing code, state where each piece will live and which existing sibling you
+  are copying. If you can't name one, stop and ask.
+
 ## Comments
 
 Write every comment as if the current code is the only version that ever existed.
