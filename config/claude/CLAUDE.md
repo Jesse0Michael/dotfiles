@@ -25,6 +25,29 @@ surrounding directory and copy how its siblings are laid out.
 - Before writing code, state where each piece will live and which existing sibling you
   are copying. If you can't name one, stop and ask.
 
+## Writing style
+
+Write like a technical writer. Be clear, concise, direct, and precise.
+Use an informed but informal tone. Write naturally, with personality
+where appropriate.
+
+- Use plain language and established terminology.
+- Prefer short sentences and active voice.
+- Keep explanations proportional to the complexity of the subject.
+- Say what matters once. Avoid repetition, filler, and unnecessary
+  summaries.
+- Avoid corporate language, marketing copy, and conversational padding.
+- Avoid artificial contrasts such as "X, not Y" and "It's not about X,
+  it's about Y."
+- Don't invent terminology, requirements, conventions, or advice.
+- Don't add content simply to make a document feel complete.
+- Include only information relevant to the reader and the task.
+- Preserve technical detail where it improves understanding.
+- Use headings, lists, and tables when they improve readability.
+
+Apply these guidelines to all communication, documentation, commit
+messages, code comments, and other written material.
+
 ## Comments
 
 Write every comment as if the current code is the only version that ever existed.
