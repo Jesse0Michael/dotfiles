@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-# gup [-f] [<parent>] - rebase the current branch onto origin's default branch.
+# gup [-f] [<parent>] - update the current branch from origin's default branch.
 # <parent> is the branch you forked from when it wasn't the default branch.
 # -f pushes the result if the remote branch still matches what you fetched.
 
@@ -17,18 +17,38 @@ onto=$(git symbolic-ref --short refs/remotes/origin/HEAD)
 branch=$(git branch --show-current)
 tip=$(git rev-parse --verify -q "refs/remotes/origin/$branch" || true)
 
+stash=
 if [[ -n $(git status --porcelain) ]]; then
+    previous=$(git rev-parse --verify -q refs/stash || true)
     git stash push -uq -m gup
-    trap 'git stash pop --index -q || echo "gup: your changes are in stash@{0}" >&2' EXIT
+    stash=$(git rev-parse --verify -q refs/stash || true)
+    if [[ $stash == "$previous" ]]; then
+        echo "gup: could not stash local changes" >&2
+        exit 1
+    fi
+    trap 'echo "gup: your changes are saved in stash $stash" >&2' EXIT
 fi
 
-# Pick up commits pushed to this same branch. A new branch skips this step.
-if [[ -n $tip ]]; then
-    git rebase --rebase-merges "$tip"
+if [[ origin/$branch == "$onto" && -z $parent ]] &&
+    { git merge-base --is-ancestor HEAD "$tip" || git merge-base --is-ancestor "$tip" HEAD; }; then
+    git merge --ff-only "$tip"
+else
+    # Pick up commits pushed to this same branch. A new branch skips this step.
+    if [[ -n $tip ]]; then
+        git rebase --rebase-merges "$tip"
+    fi
+
+    git rebase --fork-point --onto "$onto" "${parent:-$onto}"
 fi
 
-# Move the combined work onto origin's default branch.
-git rebase --fork-point --onto "$onto" "${parent:-$onto}"
+if [[ -n $stash ]]; then
+    if [[ $(git rev-parse --verify -q refs/stash) != "$stash" ]]; then
+        echo "gup: the stash changed during the update" >&2
+        exit 1
+    fi
+    git stash pop --index -q
+    trap - EXIT
+fi
 
 if $push; then
     git push --force-with-lease="refs/heads/$branch:$tip" -u origin HEAD
